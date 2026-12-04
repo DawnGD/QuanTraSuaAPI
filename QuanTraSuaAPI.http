@@ -1,0 +1,8 @@
+POST http://localhost:5047/api/trasua
+Content-Type: application/json
+
+{
+  "tenMon": "Trà sữa Ô long nướng",
+  "giaTien": 45000,
+  "size": "L"
+}
