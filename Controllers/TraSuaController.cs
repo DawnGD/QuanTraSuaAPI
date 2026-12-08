@@ -1,4 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace QuanTraSuaAPI.Controllers;
 
@@ -6,25 +8,47 @@ namespace QuanTraSuaAPI.Controllers;
 [Route("api/[controller]")]
 public class TraSuaController : ControllerBase
 {
-    // Người thủ kho Database
     private readonly AppDbContext _context;
 
-    // Dependency Injection: Server tự động đưa "thủ kho" vào đây
     public TraSuaController(AppDbContext context)
     {
         _context = context;
     }
 
-    // 1. LẤY TOÀN BỘ MENU TỪ DATABASE (GET)
     [HttpGet]
-    public IActionResult LayTatCa()
+    [Authorize]
+    public IActionResult LayTatCa(
+        [FromQuery] string? tuKhoa,
+        [FromQuery] double? giaToiDa,
+        [FromQuery] string? sapXep)
     {
-        var danhSach = _context.TraSuas.ToList();
-        return Ok(danhSach);
+        var truyVan = _context.TraSuas.Include(ts => ts.DanhMuc).AsQueryable();
+
+        if (!string.IsNullOrEmpty(tuKhoa))
+        {
+            truyVan = truyVan.Where(ts => ts.TenMon != null && ts.TenMon.Contains(tuKhoa));
+        }
+
+        if (giaToiDa.HasValue)
+        {
+            truyVan = truyVan.Where(ts => ts.GiaTien <= giaToiDa.Value);
+        }
+
+        if (sapXep == "tang")
+        {
+            truyVan = truyVan.OrderBy(ts => ts.GiaTien);
+        }
+        else if (sapXep == "giam")
+        {
+            truyVan = truyVan.OrderByDescending(ts => ts.GiaTien);
+        }
+
+        var ketQua = truyVan.ToList();
+        return Ok(ketQua);
     }
 
-    // 2. LẤY MÓN THEO ID TỪ DATABASE (GET)
     [HttpGet("{id}")]
+    [Authorize]
     public IActionResult LayTheoId(int id)
     {
         var mon = _context.TraSuas.Find(id);
@@ -35,18 +59,24 @@ public class TraSuaController : ControllerBase
         return Ok(mon);
     }
 
-    // 3. THÊM MÓN MỚI VÀO DATABASE (POST)
     [HttpPost]
+    [Authorize]
     public IActionResult ThemMonMoi([FromBody] TraSua monMoi)
     {
-        _context.TraSuas.Add(monMoi); // Đưa vào danh sách chờ
-        _context.SaveChanges();      // Ghi vĩnh viễn xuống ổ cứng!
+        var danhMucTonTai = _context.DanhMucs.Find(monMoi.DanhMucId);
+        if (danhMucTonTai == null)
+        {
+            return BadRequest($"Lỗi: Danh mục có ID = {monMoi.DanhMucId} không tồn tại!");
+        }
+
+        _context.TraSuas.Add(monMoi);
+        _context.SaveChanges();
 
         return StatusCode(201, monMoi);
     }
 
-    // 4. XÓA MÓN KHỎI DATABASE (DELETE)
     [HttpDelete("{id}")]
+    [Authorize]
     public IActionResult XoaMon(int id)
     {
         var mon = _context.TraSuas.Find(id);
@@ -55,8 +85,8 @@ public class TraSuaController : ControllerBase
             return NotFound($"Không tìm thấy món có ID = {id} để xóa!");
         }
 
-        _context.TraSuas.Remove(mon); // Xóa khỏi danh sách
-        _context.SaveChanges();       // Cập nhật lại Database trên ổ cứng!
+        _context.TraSuas.Remove(mon);
+        _context.SaveChanges();
 
         return Ok($"Đã xóa thành công món: {mon.TenMon}");
     }

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("QuanTraSuaAPI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+134216ed9323b0273dc956b2095f6ef726762877")]
 [assembly: System.Reflection.AssemblyProductAttribute("QuanTraSuaAPI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("QuanTraSuaAPI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

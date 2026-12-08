@@ -1,8 +1,110 @@
+### 1. TẠO DANH MỤC SỐ 1 (Trà Sữa Truyền Thống)
+POST http://localhost:5047/api/danhmuc
+Content-Type: application/json
+
+{
+  "tenDanhMuc": "Trà Sữa Truyền Thống"
+}
+
+### 2. THỬ CỐ TÌNH NHẬP GIÁ ÂM (Xem Validation chặn lỗi 400 thế nào!)
+POST http://localhost:5047/api/trasua
+Content-Type: application/json
+
+{
+  "tenMon": "Trà sữa bị lỗi giá",
+  "giaTien": -5000,
+  "size": "L",
+  "danhMucId": 1
+}
+
+### 3. THÊM MÓN HỢP LỆ (Gắn vào Danh Mục số 1)
 POST http://localhost:5047/api/trasua
 Content-Type: application/json
 
 {
   "tenMon": "Trà sữa Ô long nướng",
   "giaTien": 45000,
-  "size": "L"
+  "size": "L",
+  "danhMucId": 1
+}
+
+### 4. XEM TOÀN BỘ MENU (Xem thông tin Danh Mục có tự động lồng vào món Trà Sữa không!)
+GET http://localhost:5047/api/trasua
+
+### 5. THÊM MÓN MỚI: TRÀ ĐÀO (30.000đ)
+POST http://localhost:5047/api/trasua
+Content-Type: application/json
+
+{
+  "tenMon": "Trà đào cam sả",
+  "giaTien": 30000,
+  "size": "M",
+  "danhMucId": 1
+}
+
+### 6. THÊM MÓN MỚI: MATCHA (40.000đ)
+POST http://localhost:5047/api/trasua
+Content-Type: application/json
+
+{
+  "tenMon": "Matcha đậu đỏ",
+  "giaTien": 40000,
+  "size": "L",
+  "danhMucId": 1
+}
+
+### 7. TEST LỌC: TÌM CÁC MÓN GIÁ <= 40.000đ VÀ SẮP XẾP GIÁ TĂNG DẦN
+GET http://localhost:5047/api/trasua?giaToiDa=40000&sapXep=tang
+
+### 8. TEST TÌM KIẾM: TÌM MÓN CÓ CHỮ "Matcha"
+GET http://localhost:5047/api/trasua?tuKhoa=Matcha
+
+### 9. ĐĂNG KÝ TÀI KHOẢN CHỦ QUÁN
+POST http://localhost:5047/api/auth/dang-ky
+Content-Type: application/json
+
+{
+  "tenDangNhap": "admin",
+  "matKhau": "123456"
+}
+
+### 10. THỬ ĐĂNG NHẬP SAI MẬT KHẨU (Xem có bị chặn mã 401 không!)
+POST http://localhost:5047/api/auth/dang-nhap
+Content-Type: application/json
+
+{
+  "tenDangNhap": "admin",
+  "matKhau": "sai_roi_nha"
+}
+
+### 11. ĐĂNG NHẬP ĐÚNG MẬT KHẨU ĐỂ NHẬN THẺ JWT TOKEN!
+POST http://localhost:5047/api/auth/dang-nhap
+Content-Type: application/json
+
+{
+  "tenDangNhap": "admin",
+  "matKhau": "123456"
+}
+
+### 12. KẺ LẠ MẶT CỐ TÌNH THÊM MÓN (KHÔNG CÓ THẺ TOKEN -> PHẢI BỊ CHẶN 401!)
+POST http://localhost:5047/api/trasua
+Content-Type: application/json
+
+{
+  "tenMon": "Trà sữa hack quán",
+  "giaTien": 99000,
+  "size": "L",
+  "danhMucId": 1
+}
+
+### 13. CHỦ QUÁN THÊM MÓN (GỬI KÈM THẺ JWT VỪA NHẬN ĐƯỢC)
+POST http://localhost:5047/api/trasua
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiYWRtaW4iLCJVc2VySWQiOiIxIiwiZXhwIjoxNzk2NzQ4NzA2fQ.MoYCwAoNhlTgT_gQjM3GuR5q2Jk2rScPUwJT6Ai2d3E
+
+{
+  "tenMon": "Trà Sen Vàng (Admin tạo)",
+  "giaTien": 50000,
+  "size": "L",
+  "danhMucId": 1
 }
