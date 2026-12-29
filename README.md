@@ -1,4 +1,4 @@
-# 🧋 QuanTraSuaAPI - Hệ thống Backend Quản lý Quán Trà Sữa
+# QuanTraSuaAPI - Hệ thống Backend Quản lý Quán Trà Sữa
 
 Dự án RESTful Web API xây dựng bằng **ASP.NET Core** và **Entity Framework Core**, mô phỏng hệ thống quản lý thực đơn, danh mục và phân quyền bảo mật cho cửa hàng đồ uống.
 
